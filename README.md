@@ -28,7 +28,32 @@ Modern cross-platform development often involves clients maintaining a web inter
 2. Extracts web diffs, user prompts, and component modifications.
 3. Invokes an LLM (Gemini 2.5/2.0 Flash, Claude 3.5 Sonnet, or GPT-4o) to compile a structured **Mobile Change Spec**.
 4. Applies file creations, edits, and native permissions to Replit via **Replit MCP**.
-5. Triggers terminal compilation checks (`npx tsc --noEmit`, `npm run lint`) and polls for verification before updating state timestamps.
+---
+
+## 📋 Prerequisites & Requirements
+
+> [!IMPORTANT]
+> To execute sync operations autonomously using **Claude Code**, this repository requires **Claude Code CLI** to be installed locally and authenticated to both **Lovable** and **Replit** OAuth MCP integrations.
+
+1. **Claude Code CLI Setup:**
+   - Install **Claude Code CLI** globally on your machine:
+     ```bash
+     npm install -g @anthropic-ai/claude-code
+     ```
+   - Launch Claude Code inside this repository directory:
+     ```bash
+     cd Wajo.AI
+     claude
+     ```
+
+2. **Authenticated OAuth MCP Integrations:**
+   - Ensure your Claude environment is authorized and authenticated with:
+     - **Lovable MCP Integration:** Authenticated for Lovable project `612aee5d-4108-4fc0-ac79-ea7777cf1227` (`Blue Task Flow`).
+     - **Replit MCP Integration:** Authenticated for Replit workspace `63ef2f5e-3bc4-4f36-8805-90ced671c41c` (`TaskFlow Manager`).
+   - Claude Code uses these authenticated OAuth MCP integrations to read Lovable diffs, modify Replit mobile files, and poll terminal build statuses natively.
+
+3. **Python 3.10+ Environment:**
+   - Required for running background pipeline state trackers (`pipeline.state`, `pipeline.generate_spec`, `pipeline.save_response`).
 
 ---
 
