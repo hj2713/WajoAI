@@ -1,0 +1,30 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# Python Virtual Environment & Cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Logs & Temporary Data (Keep directory structure via .gitkeep if needed)
+logs/input/*
+logs/specs/*
+logs/replit_responses/*
+!logs/input/.gitkeep
+!logs/specs/.gitkeep
+!logs/replit_responses/.gitkeep
+logs/*.log
